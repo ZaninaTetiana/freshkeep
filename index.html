@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FreshKeep · POC</title>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eaf2ec;--card:#fff;--ink:#14231a;--mut:#667a6d;--g:#1f9d55;--gs:#dff3e7;--y:#e8a317;--ys:#fdf1d3;--r:#dc3d3d;--rs:#fde3e3;--line:#dce6de;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b130e;--card:#17241c;--ink:#e8f1ea;--mut:#93a89a;--gs:#17382a;--ys:#3a2f10;--rs:#3d1c1c;--line:#26382d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b130e;--card:#17241c;--ink:#e8f1ea;--mut:#93a89a;--gs:#17382a;--ys:#3a2f10;--rs:#3d1c1c;--line:#26382d;color-scheme:dark}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 Onest,system-ui,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+.wrap{min-height:100%;display:flex;gap:28px;justify-content:center;align-items:flex-start;padding:20px;flex-wrap:wrap}
+.phone{width:390px;height:min(800px,calc(100dvh - 40px));background:var(--bg);border:8px solid #17241c;border-radius:42px;display:flex;flex-direction:column;position:relative;overflow:hidden;box-shadow:0 24px 60px #0003}
+.sb{display:flex;justify-content:space-between;padding:10px 24px 4px;font-size:12px;font-weight:700;color:var(--mut)}
+main{flex:1;overflow-y:auto;padding:6px 16px 18px}
+nav{display:flex;background:var(--card);border-top:1px solid var(--line);padding:6px 6px 10px}
+nav button{flex:1;padding:6px;border-radius:12px;font-size:11px;font-weight:600;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:2px}
+nav button b{font-size:20px}nav button.on{color:var(--g)}
+h1{font-size:25px;margin:6px 0 2px;font-weight:800;letter-spacing:-.5px}
+h2{font-size:15px;margin:0 0 6px}
+.mut{color:var(--mut);font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin:10px 0}
+.hero{background:linear-gradient(135deg,#1f9d55,#127a40);color:#fff;border:0}
+.hero .mut{color:#ffffffbb}
+.row{display:flex;align-items:center;gap:10px}
+.em{font-size:26px;width:44px;height:44px;border-radius:14px;background:var(--gs);display:grid;place-items:center;flex:none}
+.grow{flex:1;min-width:0}.nm{font-weight:700}
+.chip{font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;white-space:nowrap}
+.c-g{background:var(--gs);color:var(--g)}.c-y{background:var(--ys);color:#b27a00}.c-r{background:var(--rs);color:var(--r)}
+.bar{height:5px;border-radius:9px;background:var(--line);margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;border-radius:9px}
+.btn{display:block;width:100%;padding:13px;border-radius:14px;background:var(--g);color:#fff;font-weight:700;text-align:center;margin-top:10px}
+.btn.alt{background:var(--gs);color:var(--g)}.btn:disabled{opacity:.5}
+.seg{display:flex;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:3px;margin:10px 0}
+.seg button{flex:1;padding:7px 2px;border-radius:11px;font-size:12px;font-weight:700;color:var(--mut)}.seg .on{background:var(--g);color:#fff}
+.vf{height:230px;border-radius:22px;background:#0f1a13;position:relative;overflow:hidden;display:grid;place-items:center;color:#9fb8a7;font-size:13px;text-align:center;padding:20px}
+.vf video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vf .fr{position:absolute;inset:26px 40px;border:3px solid #3ddc84;border-radius:16px;opacity:.85}
+.vf .ln{position:absolute;left:40px;right:40px;height:2px;background:#3ddc84;box-shadow:0 0 12px #3ddc84;top:30px;animation:sc 1.2s linear infinite}
+@keyframes sc{to{top:196px}}
+textarea{width:100%;min-height:96px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px;font:12px/1.4 ui-monospace,monospace}
+input[type=text],input[type=number],input[type=email],input[type=password],select{padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:14px;min-width:0}
+input[type=text],input[type=email],input[type=password]{width:100%}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--g);flex:none}
+.q{width:78px}.dr select{max-width:100%}
+.dr{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;margin:6px 0}.dr.chk{border-color:var(--y)}
+.gh{font-weight:800;font-size:13px;margin:14px 2px 2px;display:flex;justify-content:space-between;align-items:center}.gh span{color:var(--mut);font-weight:600}
+.pill{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 11px;font-size:13px;font-weight:600}
+.step{font-size:14px;margin:6px 0}
+.av{width:64px;height:64px;border-radius:50%;background:var(--g);color:#fff;font-size:28px;font-weight:800;display:grid;place-items:center}
+.st{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.st div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}.st b{display:block;font-size:20px}
+#toast{position:absolute;left:14px;right:14px;top:34px;background:#17241c;color:#fff;border-radius:16px;padding:10px 14px;font-size:13px;transform:translateY(-140px);transition:.35s;z-index:5;box-shadow:0 8px 24px #0005}
+#toast.on{transform:none}
+.panel{width:430px;max-width:100%;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;font-size:14px}
+.tabs{display:flex;gap:6px;margin-bottom:10px}.tabs button{flex:1;padding:8px;border-radius:10px;background:var(--bg);font-weight:600;font-size:13px}.tabs .on{background:var(--g);color:#fff}
+.panel ul{margin:4px 0 8px;padding-left:18px}.panel li{margin:2px 0}
+table{width:100%;border-collapse:collapse;font-size:12px}td,th{padding:5px 4px;border-bottom:1px solid var(--line);text-align:left}
+.k{display:block;margin:5px 0}
+#gear{position:fixed;left:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));width:38px;height:38px;border-radius:50%;background:var(--card);border:1px solid var(--line);opacity:.7;z-index:9}
+.hide .panel{display:none}
+@media(max-width:520px){.wrap{padding:0;gap:12px}.phone{width:100%;height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));border:0;border-radius:0;box-shadow:none}.panel{margin:0 12px 60px}}
+@media print{#gear,.panel{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap">
+<div class="phone"><div class="sb"><span>9:41</span><span>FreshKeep · POC</span></div><main id="scr"></main><nav id="nav"></nav><div id="toast"></div></div>
+<aside class="panel" id="panel">
+<div class="tabs"><button data-a="pt" data-v="about" class="on">Про POC</button><button data-a="pt" data-v="ses">Сесія</button><button data-a="pt" data-v="res">Результати</button></div>
+<div id="p-about"></div><div id="p-ses" hidden></div><div id="p-res" hidden></div>
+</aside>
+</div>
+<button id="gear" data-a="gear" aria-label="Панель дослідника">⚙</button>
+<input type="file" id="fi" accept="image/*" capture="environment" hidden><input type="file" id="fg" accept="image/*" hidden>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const mem={};
+function lsget(k){try{return localStorage.getItem(k)}catch(e){return mem[k]??null}}
+function lsset(k,v){try{localStorage.setItem(k,v)}catch(e){mem[k]=v}}
+const CATS=[['fish','Риба та морепродукти','🐟'],['meat','М’ясо та птиця','🥩'],['dairy','Молочні продукти','🥛'],['egg','Яйця','🥚'],['veg','Овочі та зелень','🥬'],['fruit','Фрукти та ягоди','🍎'],['bread','Хліб і випічка','🍞'],['grain','Крупи та макарони','🌾'],['canned','Консерви та соуси','🥫'],['ready','Заморожене та готове','🥟'],['sweet','Солодощі та снеки','🍫'],['drink','Напої','🥤'],['other','Інше','📦']];
+const CM=Object.fromEntries(CATS.map(c=>[c[0],c]));
+const LOCS={fridge:['Холодильник','🧊'],freezer:['Морозилка','❄️'],pantry:['Комора','🏠']},LI=['fridge','freezer','pantry'],FB={fridge:7,freezer:90,pantry:14};
+const DLOC={fish:'fridge',meat:'fridge',dairy:'fridge',egg:'fridge',veg:'fridge',fruit:'fridge',bread:'pantry',grain:'pantry',canned:'pantry',ready:'freezer',sweet:'pantry',drink:'pantry',other:'pantry'};
+const UN=['г','кг','мл','л','шт'],UD={meat:'кг',fish:'кг',veg:'кг',fruit:'кг',grain:'кг',drink:'л'};
+const NONFOOD=/пакет|мило|шампун|порошок|гель |засіб|губк|серветк|туалет|прального|миюч|зубн|прокладк|батарейк|мішки|чистящ|рідина для|кондиціонер|дезодор/i;
+// [regex, назва, категорія, емодзі, типове місце, днів у холодильнику, у морозилці, у коморі, теги рецептів] (0 = не підходить)
+const DB=[['кисломол|творог','Сир кисломолочний','dairy','🧀','fridge',5,60,0,'curd dairy'],['масло верш','Масло вершкове','dairy','🧈','fridge',30,180,0,'dairy'],['морозив','Морозиво','ready','🍨','freezer',0,180,0,''],['молок','Молоко','dairy','🥛','fridge',5,90,0,'dairy'],['кефір','Кефір','dairy','🥛','fridge',7,0,0,'dairy'],['йогурт','Йогурт','dairy','🍶','fridge',10,0,0,'dairy'],['сметан','Сметана','dairy','🥣','fridge',10,0,0,'dairy'],['яйц','Яйця','egg','🥚','fridge',25,0,0,'egg'],['лосос|форел|риб|креветк','Риба','fish','🐟','fridge',2,90,0,'fish'],['пельмен|вареник|нагетс|напівфабр','Пельмені','ready','🥟','freezer',0,120,0,''],['філе|курк|курят|індич','Куряче філе','meat','🍗','fridge',3,120,0,'meat'],['ковбас|сосиск|шинк|бекон','Ковбаса','meat','🌭','fridge',7,60,0,'meat'],['фарш|свинин|яловичин','Фарш','meat','🥩','fridge',2,120,0,'meat'],['салат|айсберг|руккол','Салат','veg','🥬','fridge',4,0,0,'veg herb'],['кріп|петруш|зелень|базилік|шпинат','Зелень','veg','🌿','fridge',5,60,0,'herb'],['огірк','Огірки','veg','🥒','fridge',7,0,0,'veg'],['помідор|томат','Помідори','veg','🍅','fridge',7,0,0,'veg'],['перец','Перець солодкий','veg','🫑','fridge',8,180,0,'veg'],['морк|буряк|капуст','Морква','veg','🥕','fridge',21,0,10,'veg'],['цибул|часник|картопл','Картопля','veg','🥔','pantry',14,0,30,'veg'],['гриби|печериц','Гриби','veg','🍄','fridge',5,180,0,'veg'],['банан','Банани','fruit','🍌','pantry',5,60,5,'fruit'],['яблук|груш|апельсин|мандарин|лимон','Яблука','fruit','🍎','fridge',20,0,10,'fruit'],['ягод|полуниц|лохин','Ягоди','fruit','🍓','fridge',3,365,0,'fruit'],['хліб|батон|багет|булк','Хліб','bread','🍞','pantry',7,60,5,'bread'],['рис|гречк|вівсян|пшон|круп|борошно|цукор|сіль','Крупи','grain','🌾','pantry',0,0,365,''],['макарон|спагет|локшин|вермішел','Макарони','grain','🍝','pantry',0,0,365,''],['консерв|горошок|кукурудз|тунець|шпроти|соус|кетчуп|майонез|оливк','Консерви','canned','🥫','pantry',30,0,365,''],['шоколад|цукерк|печив|чипс|вафл|батончик|солодощ','Солодощі','sweet','🍫','pantry',0,0,180,''],['кока-кола|лимонад|сік|вода|чай|кава|напій','Напій','drink','🥤','pantry',0,0,180,''],['сир','Сир твердий','dairy','🧀','fridge',14,180,0,'cheese dairy']];
+const SAMPLES=[{t:'Демо-чек із неділі (3 дні тому)',ago:3,txt:`СУПЕРМАРКЕТ «ГАЛИЧ»\nМОЛОКО 2.6% 900МЛ 42.50\nКЕФІР 1% 450МЛ 36.00\nСИР КИСЛОМОЛОЧНИЙ 5% 350Г 68.90\nФІЛЕ КУРЯЧЕ ОХОЛ. 0.8КГ 169.00\nСАЛАТ АЙСБЕРГ 48.00\nКРІП ПУЧОК 22.00\nОГІРКИ ГРУНТОВІ 0.6КГ 54.00\nПОМІДОРИ 0.5КГ 79.00\nЯЙЦЯ С1 10ШТ 62.00\nХЛІБ ДАРНИЦЬКИЙ 33.00\nБАНАНИ 0.9КГ 52.00\nРИС ДОВГОЗЕРНИЙ 1КГ 58.00\nМАКАРОНИ СПАГЕТІ 400Г 36.00\nПЕЛЬМЕНІ ДОМАШНІ 0.9КГ 149.00\nЗАСІБ ДЛЯ МИТТЯ ПОСУДУ 450МЛ 64.00\nПАКЕТ ФАСУВАЛЬНИЙ 2.00\nХС-12 АКЦ 3ПЛ 29.90\nРАЗОМ 914.30`},{t:'Демо-чек учорашній (1 день тому)',ago:1,txt:`СУПЕРМАРКЕТ «ГАЛИЧ»\nФАРШ СВИНО-ЯЛОВИЧИЙ 0.5КГ 135.00\nФІЛЕ ЛОСОСЯ ОХОЛ. 0.3КГ 240.00\nПЕЧЕРИЦІ 0.4КГ 72.00\nСМЕТАНА 15% 350Г 44.00\nПЕРЕЦЬ СОЛОДКИЙ 0.4КГ 58.00\nЯБЛУКА 1КГ 46.00\nГОРОШОК ЗЕЛЕНИЙ КОНСЕРВ. 400Г 38.00\nМОРОЗИВО ПЛОМБІР 0.4КГ 85.00\nШАМПУНЬ 250МЛ 119.00\nРАЗОМ 837.00`}];
+const R=[['Омлет із сиром, зеленню чи овочами',10,['Яйця'],['Зелень','Сир твердий','Сир кисломолочний','Помідори','Перець солодкий','Гриби'],['Збийте яйця з дрібкою солі.','Додайте дрібно нарізані інгредієнти зі списку вище.','Смажте під накривкою 4–5 хв на середньому вогні.']],['Гарячі тости',5,['Хліб'],['Сир твердий','Помідори','Яйця','Ковбаса'],['Підсушіть скибки хліба на сухій сковороді.','Викладіть зверху інгредієнти зі списку вище.','Накрийте кришкою на 2 хв, поки все не прогріється.']],['Курка з овочами на сковороді',20,['Куряче філе'],['Перець солодкий','Гриби','Морква','Помідори','Зелень','Картопля'],['Наріжте курку кубиками й обсмажте 6 хв.','Додайте нарізані овочі зі списку, посоліть, тушкуйте 8 хв.','Посипте зеленню, якщо вона є, і подавайте гарячим.']],['Фарш із овочами на сковороді',20,['Фарш'],['Картопля','Помідори','Перець солодкий','Зелень','Сметана'],['Обсмажте фарш 7 хв, розбиваючи грудки.','Додайте нарізані інгредієнти зі списку, тушкуйте 8 хв.','Посоліть, поперчіть і подавайте гарячим.']],['Свіжий овочевий салат',10,['Салат','Огірки','Помідори'],['Зелень','Сметана','Кефір','Перець солодкий'],['Наріжте овочі та зелень.','Заправте сметаною чи кефіром (якщо є у списку), посоліть.','Перемішайте й подавайте одразу.']],['Сирники на сковороді',20,['Сир кисломолочний'],['Яйця','Яблука','Банани','Ягоди'],['Змішайте сир з яйцем і ложкою борошна.','Сформуйте невеликі коржики.','Обсмажте по 3 хв з кожного боку, подайте з фруктами зі списку.']],['Фруктові млинці',10,['Банани','Яблука','Ягоди'],['Яйця','Йогурт','Сметана','Кефір'],['Розімніть або натріть {main}, додайте яйце й борошно.','Смажте невеликі млинці по 2 хв з боків.','Подайте з йогуртом чи сметаною, якщо вони є.']],['Риба з овочами на пательні',15,['Риба'],['Перець солодкий','Гриби','Зелень','Сметана','Помідори'],['Посоліть рибу, смажте шкірою вниз 4 хв.','Додайте овочі зі списку й переверніть, ще 4 хв.','Полийте сметаною чи соком лимона, посипте зеленню.']],['Гриби у сметані',15,['Гриби'],['Сметана','Зелень','Картопля'],['Обсмажте нарізані гриби до випарювання вологи.','Додайте сметану й цибулю чи картоплю зі списку.','Тушкуйте 5 хв, посипте зеленню.']]];
+const P=x=>x.split(' '),TG=['meat','fish','veg','fruit','dairy','egg','bread'];
+function blank(){return{items:[],day:0,saved:0,recent:[],scans:0,id:0,tab:'stock',flt:'all'}}
+let CUR=lsget('fk_cur')||null,S=blank(),T={on:false,fin:false},Dr={mode:'scan',list:[],src:'scan'},Sc={busy:false},Cam={on:false,st:null},Au={mode:'in',err:''};
+function loadS(){try{return Object.assign(blank(),JSON.parse(lsget('fk_d_'+(CUR||'guest'))||'{}'),{tab:'stock'})}catch(e){return blank()}}
+function save(){if(!T.on)lsset('fk_d_'+(CUR||'guest'),JSON.stringify(S))}
+const accs=()=>{try{return JSON.parse(lsget('fk_accs')||'{}')}catch(e){return{}}};
+let sessions=(()=>{try{return JSON.parse(lsget('fk_s')||'[]')}catch(e){return[]}})();
+const sv=()=>lsset('fk_s',JSON.stringify(sessions));
+S=loadS();
+const days=i=>i.sh[LI.indexOf(i.loc)]||FB[i.loc],left=i=>i.since+days(i)-S.day;
+const cl=l=>l<=1?'r':l<=3?'y':'g';
+const lbl=l=>l<0?'прострочено':l==0?'сьогодні':l==1?'1 день':l<5?l+' дні':l<60?l+' днів':Math.round(l/30)+' міс.';
+function toast(m){const t=$('#toast');t.innerHTML=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),3800)}
+function cls(name,hint){const n=name.toLowerCase(),d=DB.find(d=>new RegExp(d[0]).test(n));if(d)return{cat:d[2],em:d[3],loc:d[4],sh:[d[5],d[6],d[7]],tags:d[8],ok:1,k:d[1]};const c=CM[hint]?hint:'other';return{cat:c,em:CM[c][2],loc:DLOC[c],sh:[0,0,0],tags:TG.includes(c)?c:'',ok:0,k:''}}
+function mk(name,qty,unit,p,food,hint){return{name,qty,unit,p,inc:food,food,touched:0,ago:0,...cls(name,hint)}}
+const clean=s=>{s=s.replace(/\d+[.,]?\d*\s*(кг|мл|г|л|шт)?%?/gi,'').replace(/\s+/g,' ').trim().toLowerCase();return s.charAt(0).toUpperCase()+s.slice(1)};
+function qu(s){const m=s.match(/(\d+[.,]?\d*)\s*(кг|мл|г|л|шт)(?![а-яіїє])/i);return m?[parseFloat(m[1].replace(',','.')),m[2].toLowerCase()]:[1,'шт']}
+function parseText(t){const o=[];t.split('\n').forEach(l=>{l=l.trim();if(!l||/^(разом|пдв|фн|картка|дата|супермаркет|чек|готівк|решта)|знижк/i.test(l))return;const m=l.match(/^(.+?)\s+(\d+[.,]\d{2})$/);if(!m)return;const q=qu(m[1]);o.push(mk(clean(m[1])||m[1],q[0],q[1],parseFloat(m[2].replace(',','.')),!NONFOOD.test(m[1])))});return o}
+const PROMPT='Це фото касового чека (Україна). Витягни товарні позиції. Поверни ТІЛЬКИ JSON-масив без пояснень: [{"name":"коротка назва українською без бренду та ваги","qty":число,"unit":"г|кг|мл|л|шт","price":число,"food":true або false,"cat":"fish|meat|dairy|egg|veg|fruit|bread|grain|canned|ready|sweet|drink|other"}]. food=false для побутової хімії, гігієни, пакетів, знижок і всього неїстівного. Не включай підсумки, ПДВ, картку, решту. Якщо кількість не вказана — qty 1, unit "шт".';
+function setDraft(l,ago,src){l.forEach(d=>d.ago=ago);Dr.list=l;Dr.src=src}
+async function viaKey(blob){const key=lsget('fk_key');if(!key)throw{code:'nokey'};const b64=await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result.split(',')[1]);f.readAsDataURL(blob)});let r;try{r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-sonnet-5-5',max_tokens:3000,messages:[{role:'user',content:[{type:'image',source:{type:'base64',media_type:'image/jpeg',data:b64}},{type:'text',text:PROMPT}]}]})})}catch(e){throw{code:'net'}}if(!r.ok)throw{code:r.status==401||r.status==403?'badkey':'api'};const j=await r.json(),t=(j.content||[]).map(c=>c.text||'').join(''),m=t.match(/\[[\s\S]*\]/);if(!m)throw{code:'parse'};return JSON.parse(m[0])}
+async function analyze(blob){Sc.busy=true;draw();try{let a;if(window.claude){const sm=await window.claude.use('sample');if(!sm)throw{code:'nosample'};const lim=await sm.limits?.();if(lim&&!lim.images)throw 1;a=await sm.json(PROMPT,{images:[blob],modelTier:'quick'})}else a=await viaKey(blob);a=Array.isArray(a)?a:(a&&a.items)||[];const l=a.filter(o=>o&&o.name).map(o=>mk(String(o.name),+o.qty||1,UN.includes(o.unit)?o.unit:'шт',+o.price||0,o.food!==false&&!NONFOOD.test(o.name),o.cat));if(!l.length)return toast('На фото не знайдено позицій. Спробуйте чіткіше фото.');setDraft(l,0,'scan');toast('🧾 Розпізнано '+l.length+' позицій — перевірте їх нижче')}catch(e){const c=e&&e.code;if(c=='nokey'||c=='badkey'){S.tab='me';Dr.mode='scan'}toast(c=='nokey'?'Для запуску файлу потрібен API-ключ Anthropic — вставте його тут, у кабінеті.':c=='badkey'?'API-ключ відхилено — перевірте його або створіть новий.':c=='net'?'Немає зв’язку з api.anthropic.com. Перевірте інтернет.':c=='parse'?'Не вдалося прочитати відповідь. Спробуйте ще раз чіткіше фото.':c=='api'?'Помилка сервісу розпізнавання — спробуйте ще раз.':c=='not_granted'?'Дозвіл на розпізнавання не надано. Натисніть «Сфотографувати» ще раз і дозвольте.':c=='rate_limited'?'Забагато запитів — зачекайте хвилину.':'Не вдалося розпізнати чек. Спробуйте чіткіше фото при хорошому світлі.')}finally{Sc.busy=false;draw()}}
+function norm(s,w,h){const k=Math.min(1,1600/Math.max(w,h)),c=document.createElement('canvas');c.width=w*k|0;c.height=h*k|0;c.getContext('2d').drawImage(s,0,0,c.width,c.height);return new Promise(r=>c.toBlob(r,'image/jpeg',.85))}
+function stopCam(){if(Cam.st)Cam.st.getTracks().forEach(t=>t.stop());Cam={on:false,st:null}}
+function recipe(){const its=S.items.map(i=>({i,l:left(i)})),by=(a,c)=>a.l-c.l;let b=null;R.forEach(r=>{const m=its.filter(x=>r[2].includes(x.i.k)).sort(by);if(!m.length)return;const e=its.filter(x=>r[3].includes(x.i.k)).sort(by),u=[...m.slice(0,2),...e].slice(0,5),sc=u.reduce((s,x)=>s+Math.max(1,5-x.l),0);if(!b||sc>b.sc)b={r,use:u,sc,main:m[0].i.name.toLowerCase()}});return b}
+const act={
+go(v){stopCam();S.tab=v;draw()},
+mode(v){stopCam();Dr.mode=v;draw()},
+async cam(){if(!navigator.mediaDevices?.getUserMedia)return $('#fi').click();try{Cam.st=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});Cam.on=true;draw()}catch(e){toast('Камеру в браузері не відкрито — відкриваю системну камеру');$('#fi').click()}},
+gal(){$('#fg').click()},
+async shoot(){const v=$('#vid');if(!v||!v.videoWidth)return;const b=await norm(v,v.videoWidth,v.videoHeight);stopCam();analyze(b)},
+nocam(){stopCam();draw()},
+demo(v){setDraft(parseText(SAMPLES[v].txt),SAMPLES[v].ago,'scan');draw();toast('🧾 Чек розпізнано — перевірте позиції нижче')},
+txt(){const v=$('#rt').value;if(!v.trim())return toast('Вставте текст чека');setDraft(parseText(v),0,'scan');draw()},
+blankrow(){Dr.list.push(mk('',1,'шт',0,true));Dr.src='man';draw()},
+rc(v){const r=S.recent[v],d=mk(r.n,r.q,r.u,0,true);Dr.list.push(d);draw()},
+clr(){Dr.list=[];draw()},
+add(){const L=Dr.list.filter(d=>d.inc&&d.name.trim());L.forEach(d=>{S.items.push({id:++S.id,name:d.name.trim(),qty:d.qty,unit:d.unit,cat:d.cat,em:d.em,tags:d.tags,k:d.k,loc:d.loc,sh:d.sh,since:S.day-d.ago,p:d.p});S.recent=[{n:d.name.trim(),q:d.qty,u:d.unit},...S.recent.filter(r=>r.n!=d.name.trim())].slice(0,8)});if(Dr.src=='scan')S.scans++;if(T.on&&T.ti==null)T.ti=(Date.now()-T.t0)/1000;Dr.list=[];S.tab='stock';save();draw();toast('✅ Додано '+L.length+' продуктів у запаси')},
+flt(v){S.flt=v;draw()},
+plus(){S.day++;const a=S.items.filter(i=>left(i)==2),b=S.items.filter(i=>left(i)==1);let m='';if(a.length)m+='⏰ За 48 год: '+a.map(i=>i.em+' '+esc(i.name)).join(', ')+'<br>';if(b.length)m+='🔴 За 24 год: '+b.map(i=>i.em+' '+esc(i.name)).join(', ');save();draw();toast(m||'Новий день — нічого термінового')},
+cook(){const b=recipe();if(!b)return;const ids=b.use.map(x=>x.i.id),s=Math.round(b.use.reduce((t,x)=>t+x.i.p*.5,0));S.items=S.items.filter(i=>!ids.includes(i.id));S.saved+=s;S.tab='stock';save();draw();toast('🍽 Смачного! Врятовано продуктів на ~'+s+' грн')},
+rm(v){S.items=S.items.filter(i=>i.id!=v);save();draw()},
+am(v){Au={mode:v,err:''};draw()},
+auth(){const e=$('#ae').value.trim().toLowerCase(),n=$('#an')?.value.trim(),a=accs();if(!/^\S+@\S+\.\S+$/.test(e)){Au.err='Введіть коректний email';return draw()}if(Au.mode=='up'){if(a[e]){Au.err='Такий акаунт уже є — увійдіть';return draw()}a[e]={name:n||e.split('@')[0]};lsset('fk_accs',JSON.stringify(a))}else if(!a[e]){Au.err='Акаунт не знайдено — створіть його';return draw()}CUR=e;lsset('fk_cur',e);S=loadS();Dr.list=[];Au.err='';draw();toast('👋 Вітаємо, '+esc(accs()[e].name))},
+out(){CUR=null;lsset('fk_cur','');S=loadS();Dr.list=[];S.tab='me';draw();toast('Ви вийшли з акаунта')},
+key(){const v=$('#ak').value.trim();if(!/^sk-ant-/.test(v))return toast('Ключ має починатися з sk-ant-');lsset('fk_key',v);draw();toast('🔑 Ключ збережено — тепер можна фотографувати чек')},
+delkey(){lsset('fk_key','');draw()},
+gear(){$('#wrap').classList.toggle('hide')},
+pt(v){document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v==v));['about','ses','res'].forEach(k=>$('#p-'+k).hidden=k!=v);if(v=='res')pres()},
+st(){const n=$('#pn').value.trim()||('Учасник '+(sessions.length+1));S=blank();Dr.list=[];T={on:true,fin:false,n,t0:Date.now(),taps:0,help:0,ti:null};draw();pses()},
+hp(){T.help++;pses()},
+fin(){T.fin=true;pses()},
+sav(){const its=S.items.map(i=>({i,l:left(i)})).sort((a,b)=>a.l-b.l),sec=its.length>1?its[1].l:-99,sel=[...document.querySelectorAll('.pk:checked')].map(c=>+c.value),ok=sel.length==2&&sel.every(v=>its.find(x=>x.i.id==v).l<=sec),ti=T.ti==null?null:Math.round(T.ti);sessions.push({n:T.n,ti,taps:T.taps,help:T.help,ok,pass:ti!=null&&ti<=60&&ok&&T.help==0,note:$('#pc').value.replace(/[\n;]/g,' ')});sv();T={on:false,fin:false};S=loadS();draw();pses();act.pt('res')}
+};
+document.addEventListener('click',e=>{const a=e.target.closest('[data-a]');if(T.on&&e.target.closest('.phone'))T.taps++;if(a&&act[a.dataset.a])act[a.dataset.a](a.dataset.v)});
+document.addEventListener('change',e=>{const t=e.target,f=t.dataset.f;
+ if(t.id=='fi'||t.id=='fg'){const x=t.files[0];t.value='';if(x)createImageBitmap(x).then(b=>norm(b,b.width,b.height)).then(analyze).catch(()=>toast('Не вдалося відкрити фото'));return}
+ if(f!==undefined){const d=Dr.list[t.dataset.i];if(f=='inc')d.inc=t.checked;else if(f=='qty')d.qty=parseFloat(t.value)||0;else if(f=='loc'){d.loc=t.value;d.touched=1}else if(f=='unit')d.unit=t.value;else{d.name=t.value;const c=cls(d.name,d.cat);Object.assign(d,{cat:c.cat,em:c.em,sh:c.sh,tags:c.tags,ok:c.ok,k:c.k});if(!d.touched)d.loc=c.loc}draw();return}
+ if(t.dataset.mv){const i=S.items.find(x=>x.id==t.dataset.mv);i.loc=t.value;i.since=S.day;save();draw();toast(LOCS[i.loc][1]+' «'+esc(i.name)+'» → '+LOCS[i.loc][0]);return}
+ if(t.id=='sel'&&t.value!==''){const d=DB[t.value],m=mk(d[1],1,UD[d[2]]||'шт',0,true,d[2]);Dr.list.push(m);Dr.src=Dr.src||'man';draw()}});
+const row=(d,i)=>`<div class="dr${d.ok?'':' chk'}"><div class="row"><input type="checkbox" data-f="inc" data-i="${i}" ${d.inc?'checked':''}><input type="text" data-f="name" data-i="${i}" value="${esc(d.name)}" placeholder="Назва продукту"></div><div class="row" style="margin-top:6px"><input type="number" inputmode="decimal" step="any" min="0" class="q" data-f="qty" data-i="${i}" value="${d.qty}"><select data-f="unit" data-i="${i}">${UN.map(u=>`<option ${u==d.unit?'selected':''}>${u}</option>`).join('')}</select><select class="grow" data-f="loc" data-i="${i}">${LI.map(l=>`<option value="${l}" ${l==d.loc?'selected':''}>${LOCS[l][1]} ${LOCS[l][0]}</option>`).join('')}</select></div>${d.ok?'':'<div class="mut" style="color:var(--y);margin-top:4px">⚠ Не впізнано — перевірте назву й місце</div>'}</div>`;
+function review(){const L=Dr.list.map((d,i)=>[d,i]);if(!L.length)return'';const fd=L.filter(x=>x[0].food),nf=L.filter(x=>!x[0].food),n=Dr.list.filter(d=>d.inc&&d.name.trim()).length;let h=`<h2 style="margin-top:16px">Перевірте перед додаванням</h2><div class="mut">Виправте назву, кількість чи місце зберігання — після додавання місце теж можна змінити.</div>`;
+ CATS.forEach(c=>{const g=fd.filter(x=>x[0].cat==c[0]);if(g.length)h+=`<div class="gh"><b>${c[2]} ${c[1]}</b><span>${g.length}</span></div>`+g.map(x=>row(x[0],x[1])).join('')});
+ if(nf.length)h+=`<div class="gh"><b>🧴 Не продукти — пропущено</b><span>${nf.length}</span></div>`+nf.map(x=>`<div class="dr"><label class="row"><input type="checkbox" data-f="inc" data-i="${x[1]}" ${x[0].inc?'checked':''}><span class="grow mut">${esc(x[0].name)}</span><span class="chip c-y">не додаю</span></label></div>`).join('')+'<div class="mut">Поставте галочку, якщо це все ж продукт.</div>';
+ return h+`<button class="btn" data-a="add" ${n?'':'disabled'}>Додати ${n} у запаси</button><button class="btn alt" data-a="clr">Очистити список</button>`}
+function draw(){
+ $('#nav').innerHTML=[['stock','🧊','Запаси'],['add','＋','Додати'],['rec','🍳','Рецепт'],['me','👤','Кабінет']].map(t=>`<button data-a="go" data-v="${t[0]}" class="${S.tab==t[0]?'on':''}"><b>${t[1]}</b>${t[2]}</button>`).join('');
+ let h='';
+ if(S.tab=='stock'){const its=S.items,u=its.filter(i=>left(i)<=1).length,cnt=l=>its.filter(i=>i.loc==l).length;
+  h=`<h1>Мої запаси</h1><div class="mut">${its.length?its.length+' продуктів · '+u+' потребують уваги':'Поки порожньо'}</div><div class="card hero"><div class="mut">Врятовано продуктів</div><div style="font-size:30px;font-weight:800">${S.saved} грн</div></div>`;
+  if(!its.length)h+=`<div class="card" style="text-align:center;padding:26px"><div style="font-size:46px">🧾</div><h2>Додайте перші покупки</h2><div class="mut">Сфотографуйте чек — FreshKeep сам розкладе продукти по категоріях і місцях.</div><button class="btn" data-a="go" data-v="add">Додати покупки</button></div>`;
+  else{h+=`<div class="seg">${[['all','Усе',its.length],...LI.map(l=>[l,LOCS[l][1],cnt(l)])].map(s=>`<button data-a="flt" data-v="${s[0]}" class="${S.flt==s[0]?'on':''}">${s[1]} ${s[2]}</button>`).join('')}</div>`;
+   LI.filter(l=>S.flt=='all'||S.flt==l).forEach(l=>{const g=its.filter(i=>i.loc==l).sort((a,b)=>left(a)-left(b));if(!g.length)return;h+=`<div class="gh"><b>${LOCS[l][1]} ${LOCS[l][0]}</b><span>${g.length}</span></div>`;g.forEach(i=>{const t=left(i),c=cl(t),w=Math.max(4,Math.min(100,t/days(i)*100));h+=`<div class="card" style="padding:10px 12px"><div class="row"><div class="em">${i.em}</div><div class="grow"><div class="nm">${esc(i.name)}</div><div class="mut">${i.qty} ${i.unit} · ${CM[i.cat][1]}</div></div><span class="chip c-${c}">${lbl(t)}</span><button data-a="rm" data-v="${i.id}" aria-label="Видалити" class="mut">✕</button></div><div class="bar"><i style="width:${w}%;background:var(--${c})"></i></div><div class="row" style="margin-top:8px"><span class="mut">Де лежить:</span><select class="grow" data-mv="${i.id}">${LI.map(x=>`<option value="${x}" ${x==i.loc?'selected':''}>${LOCS[x][1]} ${LOCS[x][0]}</option>`).join('')}</select></div></div>`})});
+   if(!T.on)h+=`<button class="btn alt" data-a="plus">⏩ Перемотати на день (демо сповіщень)</button>`}}
+ if(S.tab=='add'){h=`<h1>Додати покупки</h1><div class="seg"><button data-a="mode" data-v="scan" class="${Dr.mode=='scan'?'on':''}">📷 З чека</button><button data-a="mode" data-v="man" class="${Dr.mode=='man'?'on':''}">✍️ Вручну</button></div>`;
+  if(Dr.mode=='scan'){h+=`<div class="vf">${Cam.on?'<video id="vid" playsinline autoplay muted></video><i class="fr"></i>':Sc.busy?'<i class="fr"></i><i class="ln"></i>Розпізнаємо чек…':'<span style="font-size:42px">🧾</span><span>Покладіть чек на рівну поверхню<br>і сфотографуйте його</span>'}</div>`;
+   if(Cam.on)h+=`<button class="btn" data-a="shoot">📸 Зробити знімок</button><button class="btn alt" data-a="nocam">Скасувати</button>`;
+   else if(!Sc.busy){h+=`${!window.claude&&!lsget('fk_key')?'<div class="card" style="border-color:var(--y)"><div class="mut">Щоб розпізнавати фото, потрібен API-ключ (файл запущено поза claude.ai).</div><button class="pill" style="margin-top:6px" data-a="go" data-v="me">🔑 Додати ключ</button></div>':''}<button class="btn" data-a="cam">📷 Сфотографувати чек</button><button class="btn alt" data-a="gal">🖼 Обрати фото з галереї</button><div class="gh"><b>Без чека під рукою</b></div><div class="row" style="flex-wrap:wrap">${SAMPLES.map((s,k)=>`<button class="pill" data-a="demo" data-v="${k}">${s.t}</button>`).join('')}</div><details class="card"><summary class="nm">Вставити текст чека</summary><textarea id="rt" placeholder="НАЗВА ТОВАРУ 12.50"></textarea><button class="btn alt" data-a="txt">Розпізнати</button></details>`}}
+  else{h+=`<div class="mut">Оберіть продукт зі списку, серед нещодавніх або введіть свій.</div><select id="sel" style="width:100%;margin-top:8px"><option value="">Обрати зі списку…</option>${CATS.map(c=>{const g=DB.map((d,i)=>[d,i]).filter(x=>x[0][2]==c[0]);return g.length?`<optgroup label="${c[2]} ${c[1]}">${g.map(x=>`<option value="${x[1]}">${x[0][3]} ${x[0][1]}</option>`).join('')}</optgroup>`:''}).join('')}</select>`;
+   if(S.recent.length)h+=`<div class="gh"><b>🕘 Нещодавно додані</b></div><div class="row" style="flex-wrap:wrap">${S.recent.map((r,k)=>`<button class="pill" data-a="rc" data-v="${k}">${esc(r.n)}</button>`).join('')}</div>`;
+   h+=`<button class="btn alt" data-a="blankrow">＋ Свій продукт</button>`}
+  h+=review()}
+ if(S.tab=='rec'){const b=recipe();h=`<h1>Рецепт на 15 хв</h1><div class="mut">З продуктів, що псуються першими</div>`;if(!b)h+=`<div class="card" style="text-align:center;padding:26px"><div style="font-size:46px">🍳</div>Додайте продукти — і я підберу страву.</div>`;else h+=`<div class="card"><h2 style="font-size:19px">${b.r[0]}</h2><span class="chip c-g">⏱ ~${b.r[1]} хв</span><div style="margin:10px 0 4px" class="mut">Використає:</div><div style="display:flex;flex-wrap:wrap;gap:6px">${b.use.map(x=>`<span class="chip c-${cl(x.l)}">${x.i.em} ${esc(x.i.name)} · ${lbl(x.l)}</span>`).join('')}</div><div style="margin-top:10px">${b.r[4].map((s,k)=>`<div class="step"><b>${k+1}.</b> ${s.replace('{main}',esc(b.main))}</div>`).join('')}</div></div><button class="btn" data-a="cook">Приготував(ла) ✓</button><div class="mut" style="margin-top:10px">Строки — орієнтовна оцінка за категорією та місцем зберігання, а не гарантія безпеки продукту.</div>`}
+ if(S.tab=='me'){const a=CUR&&accs()[CUR];h=`<h1>Кабінет</h1>`;
+  if(a)h+=`<div class="card row"><div class="av">${esc((a.name||'?')[0].toUpperCase())}</div><div class="grow"><div class="nm" style="font-size:18px">${esc(a.name)}</div><div class="mut">${esc(CUR)}</div></div></div><div class="st"><div><b>${S.items.length}</b><span class="mut">у запасах</span></div><div><b>${S.saved}</b><span class="mut">грн врятовано</span></div><div><b>${S.scans}</b><span class="mut">чеків</span></div></div><button class="btn alt" data-a="out">Вийти з акаунта</button><div class="mut" style="margin-top:10px">Ваші запаси збережено в цьому акаунті на цьому пристрої.</div>`;
+  else h+=`<div class="mut">Ви користуєтесь як гість.</div><div class="seg"><button data-a="am" data-v="in" class="${Au.mode=='in'?'on':''}">Вхід</button><button data-a="am" data-v="up" class="${Au.mode=='up'?'on':''}">Реєстрація</button></div><div class="card">${Au.mode=='up'?'<input type="text" id="an" placeholder="Ім’я" style="margin-bottom:8px">':''}<input type="email" id="ae" placeholder="Email" autocomplete="email">${Au.err?`<div style="color:var(--r);margin-top:8px;font-size:13px">${Au.err}</div>`:''}<button class="btn" data-a="auth">${Au.mode=='up'?'Створити акаунт':'Увійти'}</button></div><div class="mut">Демо-акаунт: без пароля, дані зберігаються лише в цьому браузері. У повній версії — справжня автентифікація.</div>`}
+ if(S.tab=='me')h+=`<div class="card"><h2>🔑 Розпізнавання чеків (ШІ)</h2><div class="mut">${window.claude?'Працює через claude.ai — ключ не потрібен.':lsget('fk_key')?'Ключ збережено на цьому пристрої — фото чеків розпізнаються.':'Файл запущено поза claude.ai — вставте API-ключ Anthropic, щоб розпізнавати фото чеків.'}</div>${window.claude?'':`<input type="password" id="ak" placeholder="sk-ant-…" autocomplete="off" style="margin-top:8px"><button class="btn" data-a="key">Зберегти ключ</button>${lsget('fk_key')?'<button class="btn alt" data-a="delkey">Видалити ключ</button>':''}<div class="mut" style="margin-top:8px">Ключ лишається лише в цьому браузері й іде тільки на api.anthropic.com. Це для демо: у реальному продукті запити проходять через власний сервер.</div>`}</div>`;
+ $('#scr').innerHTML=h;
+ if(Cam.on){const v=$('#vid');if(v){v.srcObject=Cam.st;v.play().catch(()=>{})}}}
+function pabout(){$('#p-about').innerHTML=`<h2 style="font-size:17px">FreshKeep · Proof of Concept</h2><b>Ключове припущення.</b> Користувач без підказок швидко переносить покупки з чека у запаси (з правильними категоріями та місцем зберігання) і розуміє, що псується першим.<p><b>Гіпотеза.</b> Людина, яка вперше бачить застосунок, за ≤ 60 с додає покупки з чека й правильно називає 2 продукти, які треба з’їсти першими.</p><p><b>Критерій успіху.</b> ≥ 75% учасників (3 із 3–4, 4 із 5) виконали завдання за ≤ 60 с, без підказок і з правильною відповіддю.</p><b>У скоупі:</b><ul><li>фото чека → розпізнавання позицій (ШІ) або демо-чек / текст</li><li>категорії, пропуск не-продуктів, редагування назви, кількості й одиниць</li><li>місце зберігання: холодильник, морозилка, комора (змінюється до й після)</li><li>ручне додавання зі списку й нещодавніх</li><li>світлофор свіжості, симуляція сповіщень 48/24 год, рецепт, демо-кабінет</li></ul><b>Поза скоупом:</b><ul><li>QR-код і доступ до позицій чека через ДПС / єЧек — не підтверджено</li><li>справжня автентифікація та сервер, оплата, підписки, Family</li><li>реальні push-сповіщення</li></ul><div class="mut">Не доводить: готовність платити, реальне скорочення відходів, точність строків, утримання, точність розпізнавання на різних чеках.</div><p class="mut">Для учасника: кнопка ⚙ ліворуч унизу ховає цю панель.</p>`}
+function pses(){const p=$('#p-ses');
+ if(!T.on)return p.innerHTML=`<b>Модерована сесія (3–5 людей, 10 хв)</b><p class="mut">1. Введіть ім’я й натисніть «Старт» — застосунок скинеться, таймер запуститься.<br>2. Сховайте панель (⚙) і дайте завдання без підказок:<br><i>«Ви щойно повернулися з магазину. Скористайтеся застосунком, щоб додати покупки з чека й зрозуміти, що з них треба з’їсти першим.»</i> (свій чек або демо-чек)<br>3. Не підказуйте — рахуйте звернення по допомогу.<br>4. Поверніть панель і натисніть «Завершити».</p><input type="text" id="pn" placeholder="Ім’я або код учасника"><button class="btn" data-a="st">▶ Старт сесії</button>`;
+ if(!T.fin)return p.innerHTML=`<b>Йде сесія: ${esc(T.n)}</b><p class="mut">Дотики: ${T.taps} · Підказок: ${T.help} · Додавання: ${T.ti==null?'ще ні':Math.round(T.ti)+' с'}</p><button class="btn alt" data-a="hp">＋ Довелося підказати (${T.help})</button><button class="btn" data-a="fin">⏹ Завершити</button>`;
+ p.innerHTML=`<b>Запитання учаснику:</b><p class="mut">«Які 2 продукти треба з’їсти першими?» Відмітьте те, що він назвав.</p>${S.items.map(i=>`<label class="k"><input type="checkbox" class="pk" value="${i.id}"> ${i.em} ${esc(i.name)}</label>`).join('')||'<p class="mut">Запаси порожні — учасник не додав покупки.</p>'}<input type="text" id="pc" placeholder="Коментар: що плутало, цитата" style="margin-top:8px"><button class="btn" data-a="sav">Зберегти результат</button>`}
+function pres(){const n=sessions.length,ps=sessions.filter(s=>s.pass).length,need=Math.ceil(n*.75),v=n<3?'Потрібно щонайменше 3 учасники':ps>=need?`✅ Критерій виконано (${ps} із ${n}, потрібно ≥ ${need})`:`❌ Критерій не виконано (${ps} із ${n}, потрібно ≥ ${need})`,csv='учасник;додавання_с;дотики;підказки;правильно;успіх;коментар\n'+sessions.map(s=>[s.n,s.ti??'',s.taps,s.help,s.ok?1:0,s.pass?1:0,s.note].join(';')).join('\n');
+ $('#p-res').innerHTML=`<b>${v}</b><table><tr><th>Хто</th><th>Час</th><th>Дотики</th><th>Підк.</th><th>Відп.</th><th>Успіх</th></tr>${sessions.map(s=>`<tr><td>${esc(s.n)}</td><td>${s.ti==null?'—':s.ti+' с'}</td><td>${s.taps}</td><td>${s.help}</td><td>${s.ok?'✓':'✗'}</td><td>${s.pass?'✓':'✗'}</td></tr>`).join('')}</table><p class="mut">CSV для звіту:</p><textarea readonly>${esc(csv)}</textarea><button class="btn alt" onclick="sessions=[];sv();pres()">Очистити результати</button>`}
+if(location.hash=='#app')$('#wrap').classList.add('hide');
+draw();pabout();pses();
+</script>
+</body>
+</html>
